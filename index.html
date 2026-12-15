@@ -45,7 +45,7 @@
         <span class="hero-index">01 / EVERYDAY GOODS</span>
       </section>
 
-      <section class="products-section" id="products">
+      <section class="products-section">
         <div class="section-heading">
           <div>
             <p class="eyebrow">FRESH PICKS</p>
@@ -53,9 +53,8 @@
           </div>
           <p class="section-note">매일 곁에 두고 싶은<br />바람상점의 물건들</p>
         </div>
-        <div class="product-grid" id="product-list" aria-live="polite">
-          <p class="loading-message">상품을 불러오고 있어요...</p>
-        </div>
+        <p id="message" class="loading-message" role="status"></p>
+        <ul id="products" class="products"></ul>
       </section>
     </main>
 
