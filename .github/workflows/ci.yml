@@ -11,7 +11,7 @@ jobs:
 
       - uses: actions/setup-node@v6
         with:
-          node-version: '22'
+          node-version: "22"
 
       - name: Install dependencies
         working-directory: ./shop
@@ -24,7 +24,7 @@ jobs:
   # 2단계: 배포 파일 준비
   build:
     needs: test
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/integrate-shop'
     runs-on: ubuntu-latest
 
     permissions:
@@ -35,10 +35,18 @@ jobs:
 
       - uses: actions/configure-pages@v5
 
+      - name: Create public directory
+        run: |
+          mkdir -p public/images
+          cp shop/index.html shop/products.html shop/admin.html public/
+          cp shop/style.css shop/admin.css public/
+          cp shop/app.js shop/admin.js shop/search.js shop/cart.js shop/storage.js public/
+          cp -R shop/images/. public/images/
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
-          path: .
+          path: public
 
   # 3단계: GitHub Pages 배포
   deploy:
