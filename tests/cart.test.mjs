@@ -1,7 +1,7 @@
 // tests/cart.test.mjs : 장바구니와 가격 계산 테스트  
 import test from 'node:test';  
 import assert from 'node:assert/strict';  
-import { addItem, setQuantity, removeItem, total, summarize, shippingFee } from '../cart.js';
+import { addItem, decreaseItem, setQuantity, removeItem, total, summarize, shippingFee } from '../cart.js';
 
 test('같은 상품을 다시 담으면 수량이 더해짐', () => {  
   let cart = addItem([], 'P01', 1);  
@@ -17,6 +17,20 @@ test('잘못된 수량 변경은 기존 장바구니를 바꾸지 않음', () =>
 
 test('삭제하면 빈 장바구니', () => {  
   assert.deepEqual(removeItem([{ productId: 'P01', quantity: 2 }], 'P01'), []);  
+});
+
+test('수량 1에서 줄이면 상품을 삭제', () => {
+  assert.deepEqual(
+    decreaseItem([{ productId: 'P01', quantity: 1 }], 'P01'),
+    [],
+  );
+});
+
+test('수량 2에서 줄이면 수량을 1로 변경', () => {
+  assert.deepEqual(
+    decreaseItem([{ productId: 'P01', quantity: 2 }], 'P01'),
+    [{ productId: 'P01', quantity: 1 }],
+  );
 });
 
 const products = [

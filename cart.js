@@ -37,6 +37,19 @@ export function setQuantity(cart, productId, qty) {
   );
 }
 
+export function decreaseItem(cart, productId) {
+  const item = cart.find((currentItem) => currentItem.productId === productId);
+  if (!item) {
+    return cart;
+  }
+
+  if (item.quantity === MIN_QTY) {
+    return removeItem(cart, productId);
+  }
+
+  return setQuantity(cart, productId, item.quantity - 1);
+}
+
 export function removeItem(cart, productId) {
   return cart.filter((item) => item.productId !== productId);
 }
