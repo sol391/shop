@@ -93,9 +93,10 @@ function createCartItem(item) {
   quantityLabel.htmlFor = quantityInput.id;
   quantityLabel.textContent = `${product.name} 수량`;
   quantityInput.addEventListener("change", () => {
-    update(() =>
-      setQuantity(state.cart, item.productId, Number(quantityInput.value)),
-    );
+    update(() => {
+      item.quantity = parseInt(quantityInput.value, 10);
+      return state.cart;
+    });
   });
 
   const removeButton = document.createElement("button");
