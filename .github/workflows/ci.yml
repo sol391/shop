@@ -24,7 +24,7 @@ jobs:
   # 2단계: 배포 파일 준비
   build:
     needs: test
-    if: github.event_name == 'push' && github.ref == 'refs/heads/integrate-shop'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     permissions:
@@ -51,6 +51,7 @@ jobs:
   # 3단계: GitHub Pages 배포
   deploy:
     needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     permissions:
