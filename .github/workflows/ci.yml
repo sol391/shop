@@ -13,8 +13,10 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Run tests
+          - name: Run tests
+        working-directory: ./shop
         run: npm test
+
 
   # 2단계: 배포 파일 준비
   build:
