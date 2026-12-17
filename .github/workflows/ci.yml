@@ -3,9 +3,9 @@ name: CI/CD
 on: [push, pull_request]
 
 jobs:
-  # 1단계: 자동 테스트
   test:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v6
 
@@ -13,10 +13,13 @@ jobs:
         with:
           node-version: '22'
 
-          - name: Run tests
+      - name: Install dependencies
+        working-directory: ./shop
+        run: npm ci
+
+      - name: Run tests
         working-directory: ./shop
         run: npm test
-
 
   # 2단계: 배포 파일 준비
   build:
