@@ -7,6 +7,7 @@ import {
   summarize,
 } from "./cart.js";
 import { loadCart, mergeCarts, saveCart } from "./storage.js";
+import { loadProductsData } from "./products-data.js";
 
 const productList = document.querySelector("#products");
 const message = document.querySelector("#message");
@@ -881,21 +882,8 @@ async function syncAuthCart(isLoggedIn) {
 
 async function loadProducts() {
   try {
-    const response = await fetch("/api/products");
-    if (!response.ok) {
-      message.textContent = `상품 데이터를 불러오지 못했습니다. (HTTP ${response.status})`;
-      message.className = "error-message";
-      return;
-    }
-
-    const data = await response.json();
-    if (!data || !Array.isArray(data.products)) {
-      message.textContent = "상품 데이터 형식이 올바르지 않습니다.";
-      message.className = "error-message";
-      return;
-    }
-
-    const validProducts = data.products.filter(
+    const products = await loadProductsData();
+    const validProducts = products.filter(
       (product) => product && Number.isInteger(product.price) && product.price >= 0,
     );
     const originalProducts = validProducts;
@@ -1043,7 +1031,10 @@ async function loadProducts() {
     renderProductPage();
   } catch (error) {
     console.error("상품 데이터를 불러오는 중 오류가 발생했습니다.", error);
-    message.textContent = "상품 데이터를 불러오지 못했습니다.";
+    message.textContent =
+      error instanceof Error
+        ? error.message
+        : "상품 데이터를 불러오지 못했습니다.";
     message.className = "error-message";
   }
 }

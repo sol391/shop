@@ -41,6 +41,7 @@ jobs:
           cp shop/index.html shop/products.html shop/admin.html public/
           cp shop/style.css shop/admin.css public/
           cp shop/app.js shop/admin.js shop/search.js shop/cart.js shop/storage.js public/
+          cp shop/products-data.js shop/products.json public/
           cp -R shop/images/. public/images/
 
       - name: Upload Pages artifact
