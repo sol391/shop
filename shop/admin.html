@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>바람상점 | 관리자</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="admin.css" />
+    <script type="module" src="admin.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="바람상점 홈">
+        바람상점<span>.</span>
+      </a>
+      <a class="admin-home-link" href="index.html">쇼핑몰로 이동</a>
+    </header>
+
+    <main class="admin-main">
+      <section id="admin-login" class="admin-login">
+        <p class="eyebrow">ADMIN ACCESS</p>
+        <h1>관리자 로그인</h1>
+        <form id="admin-login-form" class="admin-login-form">
+          <label for="admin-email">이메일</label>
+          <input id="admin-email" name="email" type="email" autocomplete="username" required />
+          <label for="admin-password">비밀번호</label>
+          <input id="admin-password" name="password" type="password" autocomplete="current-password" required />
+          <button type="submit">로그인</button>
+        </form>
+        <p id="admin-login-message" class="admin-message" role="status"></p>
+      </section>
+
+      <section id="admin-panel" class="admin-panel" hidden>
+        <div class="admin-panel-heading">
+          <div>
+            <p class="eyebrow">ADMIN DASHBOARD</p>
+            <h1>관리자 페이지</h1>
+          </div>
+          <button id="admin-logout" type="button">로그아웃</button>
+        </div>
+        <p id="admin-message" class="admin-message" role="status"></p>
+
+        <section class="admin-section">
+          <h2>상품 관리</h2>
+          <form id="product-form" class="product-form">
+            <label for="product-id">상품 ID</label>
+            <input id="product-id" name="id" required />
+            <label for="product-name">상품명</label>
+            <input id="product-name" name="name" required />
+            <label for="product-price">가격</label>
+            <input id="product-price" name="price" type="number" min="0" step="1" required />
+            <label for="product-stock">재고</label>
+            <input id="product-stock" name="stock" type="number" min="0" step="1" required />
+            <label class="product-active-label" for="product-active">
+              <input id="product-active" name="active" type="checkbox" checked />
+              판매 중
+            </label>
+            <div class="product-form-actions">
+              <button type="submit">상품 저장</button>
+              <button id="product-form-cancel" type="button" hidden>취소</button>
+            </div>
+          </form>
+          <div class="admin-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>상품 ID</th>
+                  <th>상품명</th>
+                  <th>가격</th>
+                  <th>재고</th>
+                  <th>판매 상태</th>
+                  <th>작업</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="admin-section">
+          <h2>전체 주문</h2>
+          <div class="admin-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>주문번호</th>
+                  <th>회원</th>
+                  <th>상품</th>
+                  <th>결제 금액</th>
+                  <th>배송지</th>
+                  <th>주문 상태</th>
+                  <th>배송 상태</th>
+                  <th>작업</th>
+                </tr>
+              </thead>
+              <tbody id="admin-orders"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
