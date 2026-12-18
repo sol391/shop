@@ -5,6 +5,58 @@ import jwt from "jsonwebtoken";
 
 const COOKIE_NAME = "session";
 const COOKIE_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
+const PUBLIC_HTML_FILES = new Set([
+  "/index.html",
+  "/products.html",
+  "/admin.html",
+]);
+const PUBLIC_ROOT_FILES = new Set([
+  "/products.json",
+  "/products-data.js",
+  "/app.js",
+  "/cart.js",
+  "/search.js",
+  "/storage.js",
+  "/style.css",
+  "/admin.css",
+  "/admin.js",
+]);
+
+function isPublicStaticPath(pathname) {
+  let decodedPath;
+  try {
+    decodedPath = decodeURIComponent(pathname);
+  } catch {
+    return false;
+  }
+
+  if (
+    decodedPath.includes("\\") ||
+    decodedPath.includes("\0") ||
+    decodedPath !== decodedPath.replace(/\/+/g, "/")
+  ) {
+    return false;
+  }
+
+  if (
+    decodedPath === "/" ||
+    PUBLIC_HTML_FILES.has(decodedPath) ||
+    PUBLIC_ROOT_FILES.has(decodedPath)
+  ) {
+    return true;
+  }
+
+  if (decodedPath.startsWith("/images/")) {
+    const fileName = decodedPath.slice("/images/".length);
+    return (
+      fileName.length > 0 &&
+      !fileName.includes("/") &&
+      /\.(?:png|jpe?g|gif|svg|webp|ico)$/i.test(fileName)
+    );
+  }
+
+  return false;
+}
 
 function isValidEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -64,7 +116,22 @@ export function createApp({
   app.use(cookieParser());
 
   if (staticRoot) {
-    app.use(express.static(staticRoot));
+    const staticMiddleware = express.static(staticRoot);
+    app.use((req, res, next) => {
+      if (
+        req.path === "/api" ||
+        req.path.startsWith("/api/")
+      ) {
+        next();
+        return;
+      }
+
+      if (!isPublicStaticPath(req.path)) {
+        res.status(404).end();
+        return;
+      }
+      staticMiddleware(req, res, next);
+    });
   }
 
   const findUserById = db.prepare(`
